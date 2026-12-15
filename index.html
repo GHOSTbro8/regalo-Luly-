@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un pequeño secreto</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; color: #f7f1e8; text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at 50% 20%, #244b43, #10251f 55%, #091512);
+    overflow-x: hidden;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; opacity: .6;
+    background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 18%, #fff, transparent),
+      radial-gradient(2px 2px at 82% 72%, #fff, transparent),
+      radial-gradient(1px 1px at 35% 82%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 48%, #fff, transparent);
+    background-size: 260px 260px;
+  }
+  .card {
+    position: relative; width: min(100%, 440px); padding: 34px 26px 30px;
+    border: 1px solid rgba(232, 205, 153, .45); border-radius: 22px;
+    background: rgba(7, 22, 18, .72); box-shadow: 0 18px 70px #0008;
+    backdrop-filter: blur(8px);
+  }
+  .eyebrow { color: #d8bd87; letter-spacing: .22em; text-transform: uppercase; font: 11px Arial, sans-serif; }
+  h1 { font-size: clamp(30px, 8vw, 42px); font-weight: normal; margin: 14px 0 12px; }
+  p { color: #e1dfd4; line-height: 1.65; font-size: 16px; }
+  button {
+    margin: 18px auto 4px; border: 1px solid #d8bd87; border-radius: 14px;
+    background: linear-gradient(145deg, #b33d3d, #7e2228); color: #fff8ed;
+    padding: 17px 24px; font-size: 17px; cursor: pointer; font-family: inherit;
+    box-shadow: 0 8px 24px #0005; transition: transform .2s ease;
+  }
+  button:hover { transform: translateY(-3px); }
+  .gift { display: block; font-size: 54px; margin: 20px 0 8px; animation: float 2.6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-7px); } }
+  #reveal { display: none; margin-top: 22px; padding-top: 18px; border-top: 1px solid #d8bd8755; animation: appear .8s ease both; }
+  #reveal.show { display: block; }
+  @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .signature { color: #d8bd87; font-style: italic; margin-top: 18px; }
+  .hint { font: 12px Arial, sans-serif; color: #b8c5bb; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <div class="eyebrow">Una pequeña sorpresa de Navidad</div>
+  <h1>Para Luly</h1>
+  <p>No todos los regalos vienen envueltos.<br>Algunos simplemente aparecen cuando menos lo esperás.</p>
+  <span class="gift" aria-hidden="true">🎁</span>
+  <button id="open" type="button">Descubrir regalo</button>
+  <section id="reveal" aria-live="polite">
+    <p>Si llegaste hasta acá, desbloqueaste el mensaje secreto.</p>
+    <p>Que esta Navidad te encuentre con motivos para reírte, gente que te haga bien y alguna que otra sorpresa inesperada.</p>
+    <p>Y que el año que viene venga con buenas historias para contar.</p>
+    <div class="signature">Feliz Navidad ✨</div>
+  </section>
+  <div class="hint" id="hint">Pista: a veces, la sorpresa está en tocar el regalo.</div>
+</main>
+<script>
+  const button = document.getElementById('open');
+  const reveal = document.getElementById('reveal');
+  const hint = document.getElementById('hint');
+  button.addEventListener('click', () => {
+    reveal.classList.add('show');
+    button.textContent = 'Regalo desbloqueado ✨';
+    button.disabled = true;
+    button.style.opacity = '.75';
+    hint.textContent = 'Fin del pequeño misterio.';
+  });
+</script>
+</body>
+</html>
